@@ -1,0 +1,50 @@
+cd /home/nassim/Bureau/MiniProjet3_SilentExecution/
+chmod +x *.sh *.py
+python3 silent_calculator.py  # Test calculatrice
+python3 analyzer.py           # Test détection
+cat logs/malware_sim.log      # Vérif logs
+ls ~/.config/autostart/       # Vérif persistance
+
+
+
+#restart
+cd /home/nassim/Bureau/MiniProjet3_SilentExecution/
+
+# 1. Supprimer persistance
+rm -f ~/.config/autostart/system-calculator.desktop
+crontab -l | grep -v "silent_calculator" | crontab -
+
+# 2. Supprimer propagation
+rm -f ~/Bureau/system_update.py ~/Documents/system_update.py 2>/dev/null
+
+# 3. Reset ransomware
+rm -rf test_files/
+rm -f logs/*
+
+echo "✅ Nettoyage terminé - État initial restauré"
+python3 silent_calculator.py
+# Vérifier persistance installée
+ls ~/.config/autostart/
+crontab -l
+
+# Vérifier propagation
+ls ~/Bureau/system_update.py
+
+# Vérifier ransomware
+ls test_files/
+
+# Logs
+cat logs/malware_sim.log
+ # SAUVEGARDE PREUVES
+cat logs/malware_sim.log > logs/premiere_execution.log
+python3 analyzer.py > logs/analyse_pre_restart.log
+
+# REDÉMARRER VM
+reboot
+ cd /home/nassim/Bureau/MiniProjet3_SilentExecution/
+
+# 1. Vérifier que calculatrice s'est AUTO-LANÇÉE
+cat logs/malware_sim.log | tail -5
+
+# 2. Analyser (détecte persistance active)
+python3 analyzer.py

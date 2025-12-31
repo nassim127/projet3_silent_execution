@@ -1,0 +1,24 @@
+[ANALYSEUR] === ANALYSEUR MALWARE LINUX DÉMARRÉ ===
+[ANALYSEUR] === SCAN AUTOSTART LINUX ===
+[ANALYSEUR] Suspect autostart: system-calculator.desktop
+[ANALYSEUR] 🚨 MALWARE DÉTECTÉ: system-calculator.desktop
+[ANALYSEUR] === SCAN CRON JOBS ===
+[ANALYSEUR] Cron jobs trouvés:
+@reboot python3 /home/nassim/Bureau/MiniProjet3_SilentExecution/silent_calculator.py
+
+[ANALYSEUR] 🚨 CRON MALVEILLANT DÉTECTÉ!
+[ANALYSEUR] === SCAN PROPAGATION ===
+[ANALYSEUR] 🚨 PROPAGATION: /home/nassim/Bureau/system_update.py
+[ANALYSEUR] 🚨 PROPAGATION: /home/nassim/Documents/system_update.py
+[ANALYSEUR] === SCAN RANSOMWARE ===
+[ANALYSEUR] 🚨 1 fichiers verrouillés: ['doc.txt.locked']
+[ANALYSEUR] === DERNIÈRES ACTIONS MALWARE ===
+  [2025-12-30 00:59:08.500732] Propagation: /home/nassim/Bureau
+  [2025-12-30 00:59:08.502201] Propagation: /home/nassim/Documents
+  [2025-12-30 00:59:08.503580] Ransomware: doc.txt verrouillé
+  [2025-12-30 00:59:08.503674] Payload terminé
+  [2025-12-30 00:59:20.684778] Calcul + exécuté
+[ANALYSEUR] === ANALYSE TERMINÉE ===
+
+📋 Tous logs: /home/nassim/Bureau/MiniProjet3_SilentExecution/logs/
+🎯 Projet P3-C1 validé!
